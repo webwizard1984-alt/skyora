@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SKYORA — Exploring the future of space technology and discovery.">
+<title>SKYORA | Beyond The Horizon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #050b17;
+  --blue: #55caff;
+  --white: #f4f8ff;
+  --muted: #9aaabd;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  background: rgba(5,11,23,.65);
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #c3cfdd;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.nav-button {
+  border: 1px solid rgba(85,202,255,.6);
+  padding: 12px 20px;
+  border-radius: 4px;
+  color: var(--blue) !important;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 10% 60px;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(5,11,23,.97) 0%, rgba(5,11,23,.8) 45%, rgba(5,11,23,.12) 100%),
+    linear-gradient(0deg, #050b17 0%, transparent 35%),
+    url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content { max-width: 720px; position: relative; z-index: 2; }
+
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 8vw, 105px);
+  line-height: .98;
+  letter-spacing: -5px;
+  margin-bottom: 28px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+  color: #b2c0d0;
+  line-height: 1.9;
+  max-width: 510px;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.actions { display: flex; gap: 15px; flex-wrap: wrap; }
+
+.btn {
+  padding: 16px 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .3s;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--blue);
+  color: #06111f;
+}
+
+.primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.secondary {
+  border: 1px solid rgba(255,255,255,.3);
+}
+
+.secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  color: #8797aa;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+section { padding: 110px 10%; }
+
+.section-label {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(35px, 5vw, 55px);
+  letter-spacing: -2px;
+  max-width: 700px;
+  line-height: 1.15;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 15px;
+  margin-top: 25px;
+}
+
+.about-image {
+  min-height: 390px;
+  background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85') center/cover;
+  border: 1px solid rgba(85,202,255,.2);
+  position: relative;
+}
+
+.about-image:after {
+  content: 'THE FUTURE IS OUT THERE';
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  letter-spacing: 3px;
+  font-size: 10px;
+  background: rgba(5,11,23,.8);
+  padding: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.stat {
+  border-top: 1px solid rgba(85,202,255,.4);
+  padding-top: 22px;
+}
+
+.stat strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  color: var(--blue);
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.missions { background: #091321; }
+
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.mission-card {
+  background: #0d1b2c;
+  border: 1px solid rgba(255,255,255,.07);
+  transition: .35s;
+  overflow: hidden;
+}
+
+.mission-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(85,202,255,.5);
+}
+
+.mission-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body { padding: 25px; }
+
+.card-number {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card-body h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  margin: 13px 0;
+}
+
+.card-body p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.explore {
+  text-align: center;
+  background:
+  linear-gradient(rgba(5,11,23,.76),rgba(5,11,23,.93)),
+  url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.explore .section-heading { margin: auto; }
+
+.explore p {
+  color: var(--muted);
+  max-width: 570px;
+  line-height: 1.9;
+  margin: 25px auto 35px;
+}
+
+footer {
+  padding: 50px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer .logo { color: white; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 83px;
+    left: 0;
+    width: 100%;
+    background: #081321;
+    padding: 30px;
+    flex-direction: column;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .mission-grid { grid-template-columns: 1fr 1fr; }
+  .mission-header { align-items: start; flex-direction: column; }
+}
+
+@media(max-width:550px) {
+  nav { padding: 0 6%; }
+  .hero { min-height: 720px; padding-left: 7%; padding-right: 7%; }
+  .hero h1 { letter-spacing: -3px; }
+  section { padding: 80px 7%; }
+  .mission-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: start; }
+  .hero-bottom { left: 7%; right: 7%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">SKY<span>ORA</span></a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#missions">MISSIONS</a>
+    <a href="#explore" class="nav-button">EXPLORE SKYORA ↗</a>
+  </div>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="eyebrow">INNOVATION BEYOND LIMITS · EST. 2027</div>
+    <h1>BEYOND<br>THE <span>HORIZON.</span></h1>
+    <p>
+      We believe the future belongs to those who dare to explore.
+      Discover a new perspective on space, science and the technologies
+      shaping tomorrow.
+    </p>
+    <div class="actions">
+      <a href="#missions" class="btn primary">DISCOVER OUR MISSIONS ↗</a>
+      <a href="#about" class="btn secondary">OUR VISION</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <span>EXPLORING THE UNKNOWN</span>
+    <span>01 / THE NEXT FRONTIER</span>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">01 — WHO WE ARE</div>
+    <h2 class="section-heading">A NEW ERA OF EXPLORATION.</h2>
+    <p class="about-text">
+      SKYORA is a conceptual space technology brand built around a bold
+      vision: making the unknown a little more understood. We bring
+      together curiosity, imagination and technological ambition to
+      inspire the next generation of explorers.
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <strong>∞</strong>
+        <span>POSSIBILITIES</span>
+      </div>
+      <div class="stat">
+        <strong>01</strong>
+        <span>SHARED VISION</span>
+      </div>
+      <div class="stat">
+        <strong>2027</strong>
+        <span>A NEW BEGINNING</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-image reveal"></div>
+</section>
+
+<section class="missions" id="missions">
+  <div class="mission-header reveal">
+    <div>
+      <div class="section-label">02 — OUR FOCUS</div>
+      <h2 class="section-heading">THE FRONTIERS WE EXPLORE.</h2>
+    </div>
+  </div>
+
+  <div class="mission-grid">
+    <article class="mission-card reveal">
+      <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=800&q=80" alt="Planet in space" loading="lazy">
+      <div class="card-body">
+        <div class="card-number">01 / COSMIC DISCOVERY</div>
+        <h3>Deep Space</h3>
+        <p>Discover the mysteries of distant worlds, galaxies and the universe beyond.</p>
+      </div>
+    </article>
+
+    <article class="mission-card reveal">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Earth from orbit" loading="lazy">
+      <div class="card-body">
+        <div class="card-number">02 / ADVANCED SYSTEMS</div>
+        <h3>Space Technology</h3>
+        <p>Explore the ideas and innovations that could transform tomorrow's exploration.</p>
+      </div>
+    </article>
+
+    <article class="mission-card reveal">
+      <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80" alt="Earth viewed from space" loading="lazy">
+      <div class="card-body">
+        <div class="card-number">03 / NEW HORIZONS</div>
+        <h3>Future Missions</h3>
+        <p>Imagine a future where curiosity takes humanity beyond familiar horizons.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="reveal">
+    <div class="section-label">03 — THE JOURNEY STARTS HERE</div>
+    <h2 class="section-heading">THE UNIVERSE IS WAITING.</h2>
+    <p>
+      Every great discovery starts with a question.
+      Keep looking up. Keep imagining. Keep exploring.
+    </p>
+    <a href="#home" class="btn primary">BACK TO THE BEGINNING ↑</a>
+  </div>
+</section>
+
+<footer>
+  <a href="#home" class="logo">SKY<span>ORA</span></a>
+  <span>BEYOND THE HORIZON.</span>
+  <span>© 2027 SKYORA. CONCEPT WEBSITE.</span>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', isOpen);
+  menuBtn.textContent = isOpen ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
